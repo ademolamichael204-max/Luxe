@@ -1721,7 +1721,7 @@ ${sale.length ? `<section class="sec" style="padding-top:0"><div class="w"><div 
       if (id == "af2") { try { const r = f.dataset.m == "in" ? await A.signIn(fd.email.trim().toLowerCase(), fd.pw) : await A.signUp(fd.name.trim(), fd.email.trim().toLowerCase(), fd.pw); await afterLogin(r) } catch (x) { $("#ae").textContent = (x.message || "").replace("Firebase: ", "") } }
       if (id == "pc") { const c = Object.values(fd)[0].trim().toUpperCase(); if (c == "LUXE10") { promo = 10; toast("10% promo applied") } else toast("Code not valid. Try LUXE10", "error"); cartUI() }
       if (id == "cf") checkout(f);
-      if (id == "nf") { try { await DB.add("subscribers", { email: Object.values(fd)[0], ts: Date.now() }); f.reset(); toast("Subscribed. Welcome to LUXE.") } catch (x) { fail("Could not subscribe", x.message) } }
+      if (id == "nf") { try { await DB.add("subscribers", { email: Object.values(fd)[0], ts: Date.now() }); f.reset(); toast("Subscribed. Welcome to LUXE.") } catch (x) { fail("Could not subscribe", x) } }
       if (id == "rf") { if (!U) return authUI("in", "Sign in to post a review."); try { await DB.add("reviews", { pid: f.dataset.id, uid: U.id, name: U.name, r: +fd.r, t: fd.t.trim(), ts: Date.now() }); R = await DB.list("reviews"); toast("Thanks for your review"); route() } catch (x) { fail("Could not post review", x.message) } }
       if (id == "pf") { await saveU({ name: fd.name.trim(), phone: fd.phone }); toast("Profile updated"); chrome() }
       if (id == "mf") { await DB.add("messages", { to: fd.to, subject: fd.subject, body: fd.body, from: "LUXE Team", ts: Date.now() }); f.reset(); toast("Message sent") }
