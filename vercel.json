@@ -1,6 +1,12 @@
 ﻿{
   "rewrites": [
-    { "source": "/shop", "destination": "/app.html" },
-    { "source": "/shop/:path*", "destination": "/app.html" }
+    {
+      "source": "/shop",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/shop/(.*)",
+      "destination": "/app.html"
+    }
   ]
 }
